@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jude International Market | Retail & Wholesale</title>
+  <style>
+    :root {
+      --primary: #090f24;
+      --secondary: #152246;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+
+    header {
+      background: rgba(9, 15, 36, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(9, 15, 36, 0.25);
+    }
+    .logo { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.3px; }
+    .logo span { color: var(--accent-light); }
+    .search-bar {
+      flex: 1;
+      min-width: 220px;
+      max-width: 500px;
+      display: flex;
+      background: #fff;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .search-bar input {
+      width: 100%;
+      border: none;
+      padding: 10px 16px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+    .search-bar button {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      border: none;
+      padding: 0 18px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .call-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      padding: 8px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .cart-btn {
+      background: var(--secondary);
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-count {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a, #090f24 65%);
+      color: #fff;
+      padding: 44px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent-light);
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; font-weight: 900; }
+    .hero p { color: #cbd5e1; max-width: 680px; margin: 0 auto 18px; font-size: 1rem; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.1);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      padding: 22px 20px 8px;
+      overflow-x: auto;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 99px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-img {
+      height: 160px;
+      background: linear-gradient(145deg, #e2e8f0, #f8fafc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-cat { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    .card-title { font-size: 1.05rem; margin: 6px 0 12px; font-weight: 800; }
+    .mode-switch { display: flex; gap: 6px; margin-bottom: 12px; }
+    .mode-btn {
+      flex: 1;
+      padding: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .mode-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .price { font-size: 1.28rem; font-weight: 900; color: var(--primary); }
+    .note { font-size: 0.76rem; color: var(--green); font-weight: 800; }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .info-bar {
+      max-width: 1280px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .info-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .info-box h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--primary); }
+    .info-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--accent-light); }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 15, 36, 0.6);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+    .cart-overlay.open { display: flex; }
+    .cart-panel {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .cart-items { flex: 1; overflow-y: auto; margin: 14px 0; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .remove-btn { color: #ef4444; background: none; border: none; cursor: pointer; font-weight: 700; }
+    .cart-footer { border-top: 1px solid #e2e8f0; padding-top: 14px; }
+    .checkout-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Jude <span>International Market</span></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search electronics, materials, wholesale..." oninput="renderProducts()" />
+      <button onclick="renderProducts()">Search</button>
+    </div>
+    <div class="header-actions">
+      <a class="call-link" href="tel:+2348142958892">📞 +234 814 295 8892</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">GLOBAL STANDARD • RETAIL & WHOLESALE • NAIRA (₦)</div>
+    <h1>Jude International Market</h1>
+    <p>Shop certified electronics, building materials, health & wellness supplies, and wholesale cartons with fast doorstep delivery.</p>
+    <div class="trust-strip">
+      <div class="trust-pill">✅ Verified Quality</div>
+      <div class="trust-pill">🚚 Nationwide & Global Delivery</div>
+      <div class="trust-pill">📦 Retail & Bulk Wholesale</div>
+      <div class="trust-pill">↩️ Return Support</div>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setCategory('All', this)">All Products</button>
+    <button class="filter-btn" onclick="setCategory('Electronics', this)">Electronics</button>
+    <button class="filter-btn" onclick="setCategory('Materials', this)">Materials & Bulk</button>
+    <button class="filter-btn" onclick="setCategory('Health', this)">Health & Wellness</button>
+    <button class="filter-btn" onclick="setCategory('Wholesale', this)">Wholesale Lots</button>
+  </div>
+
+  <main class="grid" id="productGrid"></main>
+
+  <section class="info-bar">
+    <div class="info-box">
+      <h3>Wholesale & Bulk Quotes</h3>
+      <p>Switch any item to <strong>Wholesale</strong> before adding to cart, or message +234 814 295 8892 for custom container/carton pricing.</p>
+    </div>
+    <div class="info-box">
+      <h3>Returns & Inspection</h3>
+      <p>Report damaged or incorrect items on delivery with photo/video proof so our team can arrange exchange or return review.</p>
+    </div>
+    <div class="info-box">
+      <h3>Health & Pharma Notice</h3>
+      <p>Verify licensing and prescription requirements for regulated medications before fulfilling orders in your region.</p>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Jude International Market</strong> • Official Hotline / WhatsApp: +234 814 295 8892
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="if(event.target === this) toggleCart()">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Your Order Cart</h2>
+        <button onclick="toggleCart()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;">
+          <span>Total:</span>
+          <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">Complete Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "2348142958892";
+
+    const products = [
+      { id: 1, name: "Smart 4K UltraHD TV (55\")", category: "Electronics", retail: 480000, wholesale: 410000, minBulk: "5+ units", icon: "📺" },
+      { id: 2, name: "Pro Wireless Noise-Canceling Headset", category: "Electronics", retail: 65000, wholesale: 48000, minBulk: "10+ units", icon: "🎧" },
+      { id: 3, name: "Solar Inverter Kit (5kVA)", category: "Electronics", retail: 720000, wholesale: 650000, minBulk: "3+ units", icon: "⚡" },
+      { id: 4, name: "Premium Cement (Per Bag / Bulk)", category: "Materials", retail: 9500, wholesale: 8600, minBulk: "50+ bags", icon: "🧱" },
+      { id: 5, name: "Steel Reinforcement Rods (Bundle)", category: "Materials", retail: 850000, wholesale: 790000, minBulk: "5+ bundles", icon: "🏗️" },
+      { id: 6, name: "First-Aid & Diagnostic Kit", category: "Health", retail: 38000, wholesale: 29000, minBulk: "10+ kits", icon: "🩺" },
+      { id: 7, name: "Immunity & Multivitamin Pack", category: "Health", retail: 18500, wholesale: 13500, minBulk: "20+ packs", icon: "💊" },
+      { id: 8, name: "Android Smartphones Carton (10x)", category: "Wholesale", retail: 1350000, wholesale: 1200000, minBulk: "2+ cartons", icon: "📱" }
+    ];
+
+    let activeCategory = "All";
+    let productModes = {};
+    let cart = [];
+
+    function formatNaira(amount) {
+      return "₦" + amount.toLocaleString("en-NG");
+    }
+
+    function setMode(id, mode) {
+      productModes[id] = mode;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      filtered.forEach(p => {
+        const mode = productModes[p.id] || "retail";
+        const displayPrice = mode === "retail" ? p.retail : p.wholesale;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img">${p.icon}</div>
+          <div class="card-body">
+            <div class="card-cat">${p.category}</div>
+            <div class="card-title">${p.name}</div>
+            <div class="mode-switch">
+              <button class="mode-btn ${mode === 'retail' ? 'selected' : ''}" onclick="setMode(${p.id}, 'retail')">Retail</button>
+              <button class="mode-btn ${mode === 'wholesale' ? 'selected' : ''}" onclick="setMode(${p.id}, 'wholesale')">Wholesale</button>
+            </div>
+            <div class="price-row">
+              <div class="price">${formatNaira(displayPrice)}</div>
+              <div class="note">${mode === 'wholesale' ? p.minBulk : 'Single unit'}</div>
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      const mode = productModes[id] || "retail";
+      const price = mode === "retail" ? p.retail : p.wholesale;
+      cart.push({ name: p.name, icon: p.icon, mode, price });
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = "<p style='color:#64748b;text-align:center;margin-top:40px;'>Your cart is empty.</p>";
+        document.getElementById("cartTotal").textContent = "₦0";
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${item.icon} ${item.name} (${item.mode})</div>
+              <div style="color:#64748b;font-size:0.85rem;">${formatNaira(item.price)}</div>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").textContent = formatNaira(total);
+    }
+
+    function toggleCart() {
+      document.getElementById("cartOverlay").classList.toggle("open");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Please add at least one product to your cart.");
+      let total = 0;
+      const lines = cart.map((item, i) => {
+        total += item.price;
+        return `${i + 1}. ${item.name} [${item.mode.toUpperCase()}] - ${formatNaira(item.price)}`;
+      });
+      const message = `Hello Jude International Market! I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${formatNaira(total)}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
